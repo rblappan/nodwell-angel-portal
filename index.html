@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoDwell - Angel Investment Opportunity</title>
+  <meta name="description" content="NoDwell is raising $1.5M to build the platform that eliminates dwell time in freight. Software + trucks + drivers, fully vertically integrated.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #06060b;
+      --bg-alt: #0c0c14;
+      --surface: #111119;
+      --surface-2: #17171f;
+      --surface-3: #1e1e28;
+      --border: rgba(139, 92, 246, 0.12);
+      --border-hover: rgba(139, 92, 246, 0.35);
+      --accent: #8b5cf6;
+      --accent-light: #a78bfa;
+      --accent-glow: rgba(139, 92, 246, 0.2);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.15);
+      --cyan: #06b6d4;
+      --cyan-dim: rgba(6, 182, 212, 0.12);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.12);
+      --text: #e8e8f0;
+      --text-muted: #9090a8;
+      --text-dim: #606078;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% -10%, rgba(139, 92, 246, 0.08), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 90% 70%, rgba(6, 182, 212, 0.04), transparent),
+        radial-gradient(ellipse 40% 30% at 5% 50%, rgba(34, 197, 94, 0.03), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page { position: relative; z-index: 1; }
+
+    /* ═══ NAV ═══ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(6, 6, 11, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 0.25rem; }
+
+    .nav-link {
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover { color: var(--text); background: var(--surface); }
+
+    .nav-cta {
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: white;
+      background: var(--accent);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-cta:hover { background: #7c3aed; }
+
+    /* ═══ SECTIONS ═══ */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      text-align: center;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 60%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 640px;
+      margin: 0 auto 3rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat { text-align: center; }
+
+    .hero-stat .val {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat .val.accent { color: var(--accent); }
+    .hero-stat .val.green { color: var(--green); }
+    .hero-stat .val.cyan { color: var(--cyan); }
+
+    .hero-stat .label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    /* ═══ PROBLEM ═══ */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .problem-card .pc-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .problem-card .pc-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .problem-card .pc-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .problem-card .pc-stat {
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    /* ═══ SOLUTION PILLARS ═══ */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 800px) { .pillars { grid-template-columns: 1fr; } }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .pillar:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+    .pillar:nth-child(2)::before { background: linear-gradient(90deg, var(--cyan), var(--green)); }
+    .pillar:nth-child(3)::before { background: linear-gradient(90deg, var(--green), var(--amber)); }
+
+    .pillar .pl-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    .pillar .pl-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar .pl-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .pillar .pl-tag {
+      margin-top: 1rem;
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .pillar:nth-child(1) .pl-tag { background: rgba(139,92,246,0.12); color: var(--accent); }
+    .pillar:nth-child(2) .pl-tag { background: rgba(6,182,212,0.12); color: var(--cyan); }
+    .pillar:nth-child(3) .pl-tag { background: rgba(34,197,94,0.12); color: var(--green); }
+
+    /* ═══ SHARED MODEL BENEFITS ═══ */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .benefit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+    }
+
+    .benefit-card .bc-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .benefit-card .bc-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .benefit-card .bc-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ═══ ALLOCATION ═══ */
+    .alloc-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) { .alloc-grid { grid-template-columns: 1fr; } }
+
+    .donut-wrap {
+      position: relative;
+      width: 260px; height: 260px;
+      margin: 0 auto;
+    }
+
+    .donut-wrap svg {
+      transform: rotate(-90deg);
+      width: 100%; height: 100%;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-center .amount {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .donut-center .sub {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    .alloc-items { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .alloc-item {
+      display: grid;
+      grid-template-columns: 12px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+
+    .alloc-item:hover {
+      border-color: var(--border-hover);
+      transform: translateX(4px);
+    }
+
+    .alloc-dot { width: 12px; height: 12px; border-radius: 3px; }
+
+    .alloc-info .alloc-name { font-size: 0.9rem; font-weight: 600; }
+    .alloc-info .alloc-desc { font-size: 0.72rem; color: var(--text-dim); margin-top: 0.15rem; }
+
+    .alloc-pct { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .alloc-amt { font-size: 0.7rem; color: var(--text-dim); text-align: right; }
+
+    /* ═══ SLIDER ═══ */
+    .slider-section {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slider-container { text-align: center; }
+
+    .slider-amount {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .slider-label {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      max-width: 600px;
+      height: 8px;
+      background: var(--surface-3);
+      border-radius: 4px;
+      outline: none;
+      margin-bottom: 3rem;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 20px var(--accent-glow);
+      border: 3px solid var(--bg);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+    .slider-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .slider-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .slider-card .sc-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .slider-card .sc-val { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .slider-card .sc-label { font-size: 0.75rem; color: var(--text-dim); }
+
+    /* ═══ UNIT ECON ═══ */
+    .econ-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .econ-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .econ-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .econ-card.revenue::before { background: linear-gradient(90deg, var(--green), var(--cyan)); }
+    .econ-card.cost::before { background: linear-gradient(90deg, var(--amber), #ef4444); }
+    .econ-card.margin::before { background: linear-gradient(90deg, var(--accent), var(--green)); }
+
+    .econ-card .ec-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .econ-card .ec-val { font-size: 2rem; font-weight: 800; }
+
+    .econ-card.revenue .ec-val { color: var(--green); }
+    .econ-card.cost .ec-val { color: var(--amber); }
+    .econ-card.margin .ec-val { color: var(--accent); }
+
+    .econ-card .ec-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .econ-note {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: rgba(34, 197, 94, 0.05);
+      border: 1px solid rgba(34, 197, 94, 0.15);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .econ-note strong { color: var(--green); }
+
+    /* ═══ TIMELINE ═══ */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--green));
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0 0 2.5rem 2rem;
+    }
+
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-dot {
+      position: absolute;
+      left: -2rem; top: 0.3rem;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+    }
+
+    .tl-item.done .tl-dot {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .tl-month {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+    }
+
+    .tl-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .tl-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ═══ TERMS ═══ */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+    }
+
+    .term-card .tc-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .term-card .tc-val { font-size: 1.4rem; font-weight: 700; }
+    .term-card .tc-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* ═══ TEAM ═══ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .team-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      align-items: start;
+    }
+
+    .team-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .team-info .ti-name { font-size: 1.1rem; font-weight: 700; }
+
+    .team-info .ti-role {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .team-info .ti-bio {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .team-stats {
+      display: flex;
+      gap: 1.25rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .team-stats .ts { text-align: center; }
+
+    .team-stats .ts-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .team-stats .ts-label {
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ═══ FBM BLURB ═══ */
+    .fbm-blurb {
+      background: linear-gradient(135deg, rgba(139,92,246,0.06), rgba(6,182,212,0.04));
+      border: 1px solid rgba(139,92,246,0.15);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .fbm-icon {
+      width: 56px; height: 56px;
+      border-radius: 12px;
+      background: rgba(139,92,246,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .fbm-blurb .fb-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .fbm-blurb .fb-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ═══ TRACTION ═══ */
+    .traction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .traction-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .traction-card .tr-val { font-size: 1.8rem; font-weight: 800; }
+    .traction-card .tr-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* ═══ CTA ═══ */
+    .cta-section {
+      text-align: center;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 5rem 2rem;
+    }
+
+    .cta-section h2 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-section h2 .gradient {
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta-section p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 550px;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--accent), #6d28d9);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.4);
+    }
+
+    .cta-note {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ═══ ANIMATIONS ═══ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 700px) {
+      section { padding: 3rem 1.25rem; }
+      .hero { padding: 6rem 1.25rem 3rem; }
+      .hero-stats { gap: 1.5rem; }
+      .alloc-grid { grid-template-columns: 1fr; }
+      .team-card { grid-template-columns: 1fr; text-align: center; }
+      .team-avatar { margin: 0 auto; }
+      .nav-links { display: none; }
+      .fbm-blurb { grid-template-columns: 1fr; text-align: center; }
+      .fbm-icon { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ NAV ═══ -->
+  <nav>
+    <div class="nav-logo">No<span>Dwell</span></div>
+    <div class="nav-links">
+      <a href="#problem" class="nav-link">Problem</a>
+      <a href="#solution" class="nav-link">Solution</a>
+      <a href="#economics" class="nav-link">Economics</a>
+      <a href="#use-of-funds" class="nav-link">Use of Funds</a>
+      <a href="#terms" class="nav-link">Terms</a>
+    </div>
+    <a href="mailto:blake@getnodwell.com?subject=NoDwell%20Investment%20Interest" class="nav-cta">Invest →</a>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span>
+      Pre-Seed Round - Closing in 30 Days
+    </div>
+    <h1>Your money starts the momentum for <span class="gradient">true industry change.</span></h1>
+    <p class="hero-sub">NoDwell is building the technology platform that eliminates dwell time in freight. Software + trucks + drivers, fully vertically integrated. We're raising $1.5M to build it.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="val accent">$1.5M</div>
+        <div class="label">Raising on SAFE</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val green">$10M</div>
+        <div class="label">Post-Money Cap</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val cyan">$450K</div>
+        <div class="label">Annual Rev / Truck</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val" style="color:var(--amber)">28.8%</div>
+        <div class="label">Pilot EBITDA*</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ PROBLEM ═══ -->
+  <section id="problem" class="fade-in">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-title">Dwell time costs freight $100B+ per year.</h2>
+    <p class="section-sub">Every minute a truck sits at a dock instead of moving freight, someone is losing money. Drivers, carriers, shippers, consumers - everyone pays for inefficiency no one has solved.</p>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="pc-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/><path d="M12 5V3"/><path d="M10 3h4"/></svg></div>
+        <div class="pc-title">Trucks sit. Money burns.</div>
+        <div class="pc-desc">The average truck spends 2-3 hours at every facility - waiting for a dock, waiting for unload, waiting for paperwork. That's hours of paid driver time producing zero revenue.</div>
+      </div>
+      <div class="problem-card">
+        <div class="pc-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="pc-title">Dedicated spotters are wasteful.</div>
+        <div class="pc-desc">Facilities that run their own yard trucks pay $15-25K/month for a dedicated spotter - even when utilization is 40%. They're paying for idle time they don't need.</div>
+        <div class="pc-stat">60% idle time</div>
+      </div>
+      <div class="problem-card">
+        <div class="pc-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5"/><path d="M17 12h5"/><circle cx="12" cy="12" r="2"/><path d="M7 12a5 5 0 0 1 5-5"/><path d="M17 12a5 5 0 0 0-5-5"/><path d="M7 12a5 5 0 0 0 5 5"/><path d="M17 12a5 5 0 0 1-5 5"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/></svg></div>
+        <div class="pc-title">No connective tissue.</div>
+        <div class="pc-desc">There is no platform connecting yard truck capacity across facilities. Every site is an island. No scheduling, no sharing, no optimization. It's 2025 and yard management runs on phone calls.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SOLUTION ═══ -->
+  <section id="solution" class="fade-in">
+    <div class="section-label">The Solution</div>
+    <h2 class="section-title">Software + trucks + drivers.<br>Fully vertically integrated.</h2>
+    <p class="section-sub">NoDwell is a technology company that happens to be in freight. We build the platform, we provide the trucks, we manage the drivers. One subscription. Zero dwell time.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pl-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h3"/><path d="M7 11h5"/></svg></div>
+        <div class="pl-title">The Platform</div>
+        <div class="pl-desc">Scheduling, dispatch, real-time GPS tracking, and automated yard management. The operating system for shared yard trucks.</div>
+        <div class="pl-tag">Software</div>
+      </div>
+      <div class="pillar">
+        <div class="pl-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="pl-title">The Trucks</div>
+        <div class="pl-desc">We deploy yard tractors from our existing fleet and rent additional units as needed. No massive CapEx - capital-efficient scaling.</div>
+        <div class="pl-tag">Fleet</div>
+      </div>
+      <div class="pillar">
+        <div class="pl-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="pl-title">The Drivers</div>
+        <div class="pl-desc">Fully managed, W-2 drivers. Better quality of life, better pay, better scheduling. The workforce layer that makes it all work.</div>
+        <div class="pl-tag">Operations</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SHARED MODEL ═══ -->
+  <section class="fade-in">
+    <div class="section-label">Why Shared Wins</div>
+    <h2 class="section-title">Replace what exists, or serve what doesn't.</h2>
+    <p class="section-sub">NoDwell trucks can do the work of multiple dedicated spotters already on-site, or they can serve the majority of the market that has no spotter at all. Either way, the shared model wins.</p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="bc-title">40-60% cost reduction for clients</div>
+        <div class="bc-desc">Facilities pay a fraction of what a dedicated spotter costs because they only pay for what they use.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+        <div class="bc-title">Higher utilization = higher margins</div>
+        <div class="bc-desc">A dedicated spotter is 40% utilized. A shared NoDwell truck runs 80%+. Same truck, double the revenue.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg></div>
+        <div class="bc-title">Network effects compound</div>
+        <div class="bc-desc">Every new site added to a market makes the network more efficient. Density drives down cost per move and increases driver utilization.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></div>
+        <div class="bc-title">Better driver economics</div>
+        <div class="bc-desc">Drivers earn more with consistent shifts and routes. Lower turnover means lower training costs. Everyone wins.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="bc-title">Eliminates idle cost</div>
+        <div class="bc-desc">Clients stop paying for trucks and drivers sitting idle. They pay for moves completed - a direct operational cost reduction.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+        <div class="bc-title">Creates a margin from thin air</div>
+        <div class="bc-desc">Multi-client contracts at a cost less than they'd pay internally. Better quality of life and income for everyone involved.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ TRACTION ═══ -->
+  <section class="fade-in">
+    <div class="section-label">Traction & Validation</div>
+    <h2 class="section-title">This isn't a concept. We've proven it.</h2>
+    <p class="section-sub">Before raising a single dollar, we validated the model with real trucks, real customers, and real revenue - and earned institutional recognition doing it.</p>
+
+    <div class="traction-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+      <div class="traction-card">
+        <div class="tr-val" style="color:var(--green)">$41K</div>
+        <div class="tr-label">Gross revenue from city tractor concept, 2025</div>
+      </div>
+      <div class="traction-card">
+        <div class="tr-val" style="color:var(--cyan)">$0</div>
+        <div class="tr-label">Advertising spend</div>
+      </div>
+      <div class="traction-card">
+        <div class="tr-val" style="color:var(--accent)">28.8%</div>
+        <div class="tr-label">Pilot site EBITDA*</div>
+      </div>
+      <div class="traction-card">
+        <div class="tr-val" style="color:var(--green)">$20K</div>
+        <div class="tr-label">Digital Sandbox KC grant - awarded</div>
+      </div>
+      <div class="traction-card">
+        <div class="tr-val" style="color:var(--amber)">Warm</div>
+        <div class="tr-label">Active pipeline of facility leads</div>
+      </div>
+    </div>
+
+    <!-- Grant, MTC & Capital Connector validation cards -->
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1rem; margin-top:1.5rem;">
+      <div class="fbm-blurb" style="border-color:rgba(34,197,94,0.2); background:linear-gradient(135deg, rgba(34,197,94,0.04), rgba(6,182,212,0.03));">
+        <div class="fbm-icon" style="background:rgba(34,197,94,0.12);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+        <div>
+          <div class="fb-title" style="color:var(--green)">Digital Sandbox KC - $20,000 Grant Awarded</div>
+          <div class="fb-desc">NoDwell was selected as a Digital Sandbox KC grant recipient, receiving $20,000 in non-dilutive funding. Digital Sandbox KC is a competitive proof-of-concept program that validates early-stage technology companies in the Kansas City region.</div>
+        </div>
+      </div>
+      <div class="fbm-blurb" style="border-color:rgba(245,158,11,0.2); background:linear-gradient(135deg, rgba(245,158,11,0.04), rgba(139,92,246,0.03));">
+        <div class="fbm-icon" style="background:rgba(245,158,11,0.12);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V10"/><path d="M10 20V10"/><path d="M14 20V10"/><path d="M19 20V10"/><path d="M12 3L2 9h20L12 3z"/></svg></div>
+        <div>
+          <div class="fb-title" style="color:var(--amber)">Missouri Technology Corporation - Interested</div>
+          <div class="fb-desc">MTC has expressed interest in NoDwell once matching funds are secured. MTC is Missouri's state-backed technology investment fund, providing capital to high-growth startups. Your angel investment unlocks access to this institutional capital.</div>
+        </div>
+      </div>
+      <div class="fbm-blurb" style="border-color:rgba(6,182,212,0.2); background:linear-gradient(135deg, rgba(6,182,212,0.04), rgba(139,92,246,0.03));">
+        <div class="fbm-icon" style="background:rgba(6,182,212,0.12);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div>
+          <div class="fb-title" style="color:var(--cyan)">Capital Connectors Actively Engaged</div>
+          <div class="fb-desc">Multiple capital connectors, including a Silicon Valley-based firm, have expressed strong interest in helping NoDwell access larger funding networks. These connectors see the opportunity and are positioning to help accelerate the raise in exchange for participation alongside early investors.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="econ-note" style="margin-top:1.25rem;">
+      <strong>* Note on pilot EBITDA:</strong> The 28.8% EBITDA figure reflects our active pilot site, which includes some value-added services that augment the base margin. This is the margin profile we expect across NoDwell sites as we bundle yard management with complementary services - though individual site economics will vary based on service mix.
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ UNIT ECONOMICS ═══ -->
+  <section id="economics" class="fade-in">
+    <div class="section-label">Unit Economics</div>
+    <h2 class="section-title">$450K per truck, per year.</h2>
+    <p class="section-sub">Every truck placed is a subscription revenue stream. Clients pay monthly for managed yard truck service. Here's how the per-unit economics work.</p>
+
+    <div class="econ-grid">
+      <div class="econ-card revenue">
+        <div class="ec-label">Monthly Revenue / Truck Placed</div>
+        <div class="ec-val">$35-50K</div>
+        <div class="ec-sub">Subscription contract per truck placed at a site. Multi-client shared model drives higher aggregate revenue per unit.</div>
+      </div>
+      <div class="econ-card margin">
+        <div class="ec-label">Annual Gross Revenue / Truck</div>
+        <div class="ec-val">~$450K</div>
+        <div class="ec-sub">Average forecasted annual gross revenue per truck placed. Proven by pilot site economics.</div>
+      </div>
+      <div class="econ-card cost">
+        <div class="ec-label">Pilot Site EBITDA</div>
+        <div class="ec-val">28.8%*</div>
+        <div class="ec-sub">Operating margin at our pilot site including value-added services. Target margin profile for NoDwell sites at scale.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ USE OF FUNDS ═══ -->
+  <section id="use-of-funds" class="fade-in">
+    <div class="section-label">Use of Funds</div>
+    <h2 class="section-title">Where every dollar goes.</h2>
+    <p class="section-sub">50% of this raise builds the technology platform. The rest builds the team and go-to-market engine. No truck purchases - we use our existing fleet and rent to scale.</p>
+
+    <div class="alloc-grid">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 200 200" id="donut-chart">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="var(--surface-3)" stroke-width="24"/>
+        </svg>
+        <div class="donut-center">
+          <div class="amount" id="donut-amount">$1.5M</div>
+          <div class="sub">Total Raise</div>
+        </div>
+      </div>
+
+      <div class="alloc-items" id="alloc-items"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SLIDER ═══ -->
+  <section class="slider-section">
+    <div style="max-width:1100px;margin:0 auto;padding:5rem 2rem;">
+      <div class="section-label" style="text-align:center">Your Investment</div>
+      <div class="slider-container">
+        <div class="slider-amount" id="slider-amount">$500,000</div>
+        <div class="slider-label">Drag to see what your investment builds</div>
+        <input type="range" min="50000" max="1500000" step="50000" value="500000" id="invest-slider">
+        <div class="slider-results" id="slider-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TIMELINE ═══ -->
+  <section class="fade-in">
+    <div class="section-label">Deployment Plan</div>
+    <h2 class="section-title">From capital to customers in 90 days.</h2>
+    <p class="section-sub">We don't need 18 months to figure out product-market fit. We've lived this problem for 22 years. The tech is the unlock.</p>
+
+    <div class="timeline">
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-month">Already Done</div>
+        <div class="tl-title">Model validated with paying customers</div>
+        <div class="tl-desc">$41K gross from city tractor concept using existing fleet. 28.8% EBITDA at pilot site. Operational playbook proven through 22 years in freight.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-month">Month 1</div>
+        <div class="tl-title">Leadership hires & technology roadmap</div>
+        <div class="tl-desc">Key leadership onboarding across sales, engineering, and operations. Technology roadmap formalized. Platform architecture and development sprints begin.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-month">Month 2-3</div>
+        <div class="tl-title">Platform MVP live. First new sites activated.</div>
+        <div class="tl-desc">Mobile app and scheduling platform deployed. First 2-4 sites onboarded using existing fleet + rentals. Subscription contracts signed.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-month">Month 6</div>
+        <div class="tl-title">KC market proven. Expansion planning begins.</div>
+        <div class="tl-desc">Multiple sites live in Kansas City. Revenue flowing. Unit economics validated at scale. Begin identifying logical expansion markets.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-month">Month 12-18</div>
+        <div class="tl-title">15 sites. $1M+ ARR. Series A ready.</div>
+        <div class="tl-desc">Full $1.5M deployed. Proven technology, proven economics, proven team. Real data for next-round institutional investors. Expansion via acquisition into new markets.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ TERMS ═══ -->
+  <section id="terms" class="fade-in">
+    <div class="section-label">Deal Terms</div>
+    <h2 class="section-title">Simple. Standard. Founder-friendly.</h2>
+    <p class="section-sub">SAFE (Simple Agreement for Future Equity) - the standard instrument for pre-seed rounds. No complex terms, no board seats, no surprises.</p>
+
+    <div class="terms-grid">
+      <div class="term-card">
+        <div class="tc-label">Instrument</div>
+        <div class="tc-val">SAFE</div>
+        <div class="tc-note">Simple Agreement for Future Equity</div>
+      </div>
+      <div class="term-card">
+        <div class="tc-label">Valuation Cap</div>
+        <div class="tc-val" style="color:var(--accent)">$10M</div>
+        <div class="tc-note">Post-money valuation cap</div>
+      </div>
+      <div class="term-card">
+        <div class="tc-label">Discount</div>
+        <div class="tc-val" style="color:var(--green)">20%</div>
+        <div class="tc-note">Discount to next priced round</div>
+      </div>
+      <div class="term-card">
+        <div class="tc-label">Total Raise</div>
+        <div class="tc-val">$1.5M</div>
+        <div class="tc-note">Pre-seed round</div>
+      </div>
+      <div class="term-card">
+        <div class="tc-label">Min Check</div>
+        <div class="tc-val" style="color:var(--cyan)">$25K</div>
+        <div class="tc-note">Angel-friendly minimum</div>
+      </div>
+      <div class="term-card">
+        <div class="tc-label">Converts At</div>
+        <div class="tc-val">Series A</div>
+        <div class="tc-note">Next priced equity round</div>
+      </div>
+    </div>
+
+    <div class="fbm-blurb" style="margin-top: 2rem;">
+      <div class="fbm-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg></div>
+      <div>
+        <div class="fb-title">Institutional Interest Already in Motion</div>
+        <div class="fb-desc">NoDwell is in active due diligence with a private equity group on a separate, larger capital commitment. Angel investors in this round get founding-round terms at a $10M cap - before any institutional capital reprices the company. This window is open now.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ TEAM ═══ -->
+  <section class="fade-in">
+    <div class="section-label">Leadership</div>
+    <h2 class="section-title">Built by operators. Powered by technology.</h2>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg, var(--accent), var(--cyan));">BL</div>
+        <div class="team-info">
+          <div class="ti-name">Blake Lappan</div>
+          <div class="ti-role">Founder & CEO</div>
+          <div class="ti-bio">22 years in truckload freight. 15 years in yard management. 14 years as fleet owner. Currently operates Spot On Logistics - 20+ trucks, Kansas City. Implemented yard management for several enterprise companies.</div>
+          <div class="team-stats">
+            <div class="ts"><div class="ts-val">22</div><div class="ts-label">Yrs Freight</div></div>
+            <div class="ts"><div class="ts-val">15</div><div class="ts-label">Yard Mgmt</div></div>
+            <div class="ts"><div class="ts-val">14</div><div class="ts-label">Fleet Owner</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg, var(--cyan), var(--green));">EM</div>
+        <div class="team-info">
+          <div class="ti-name">Emol Mehta</div>
+          <div class="ti-role">Co-Founder</div>
+          <div class="ti-bio">Bringing complementary expertise to NoDwell's technology and growth strategy. Further details to be announced.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ STRUCTURE ═══ -->
+  <section class="fade-in">
+    <div class="section-label">Company Structure</div>
+    <h2 class="section-title">One investment. Two engines.</h2>
+    <p class="section-sub">Your investment goes into the parent company, which holds both NoDwell (the technology platform) and Spot On Logistics (the operating business). You're not just backing a startup. You're buying into a $5.5M revenue company with proven growth.</p>
+
+    <div class="pillars" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="pillar">
+        <div class="pl-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h3"/><path d="M7 11h5"/></svg></div>
+        <div class="pl-title">NoDwell</div>
+        <div class="pl-desc">The technology platform. Scheduling, dispatch, marketplace, mobile app. The software that organizes yard trucks, drivers, and facilities into a network.</div>
+        <div class="pl-tag">Growth Engine</div>
+      </div>
+      <div class="pillar">
+        <div class="pl-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="pl-title">Spot On Logistics</div>
+        <div class="pl-desc">The operating fleet. 20+ active trucks, established relationships, proven operations. Provides the initial trucks and operational backbone for NoDwell's launch.</div>
+        <div class="pl-tag">Revenue Engine</div>
+      </div>
+    </div>
+
+    <!-- Spot On Financials -->
+    <div style="margin-top:2.5rem;">
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;">Spot On Logistics - Operating Financials</div>
+
+      <!-- Revenue growth bars -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;text-align:center;">
+          <div style="font-size:0.65rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">2024</div>
+          <div style="font-size:1.6rem;font-weight:800;color:var(--text-muted);margin:0.25rem 0;">$3.3M</div>
+          <div style="height:6px;border-radius:3px;background:var(--surface-3);margin-top:0.5rem;">
+            <div style="height:100%;width:60%;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--accent));"></div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;text-align:center;">
+          <div style="font-size:0.65rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">2025</div>
+          <div style="font-size:1.6rem;font-weight:800;color:var(--text);margin:0.25rem 0;">$4.7M</div>
+          <div style="font-size:0.7rem;color:var(--green);font-weight:600;">+42% YoY</div>
+          <div style="height:6px;border-radius:3px;background:var(--surface-3);margin-top:0.5rem;">
+            <div style="height:100%;width:85%;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--green));"></div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius-sm);padding:1.25rem;text-align:center;">
+          <div style="font-size:0.65rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">2026 Projected</div>
+          <div style="font-size:1.6rem;font-weight:800;color:var(--green);margin:0.25rem 0;">$5.5M</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);font-weight:500;">At current pace, no growth assumed</div>
+          <div style="height:6px;border-radius:3px;background:var(--surface-3);margin-top:0.5rem;">
+            <div style="height:100%;width:100%;border-radius:3px;background:linear-gradient(90deg,var(--green),#22c55e);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EBITDA callout -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;text-align:center;">
+          <div style="font-size:0.65rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">2025 EBITDA</div>
+          <div style="font-size:1.8rem;font-weight:800;color:var(--accent);margin:0.25rem 0;">$400K</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">On $4.7M revenue</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;text-align:center;">
+          <div style="font-size:0.65rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">Revenue Growth</div>
+          <div style="font-size:1.8rem;font-weight:800;color:var(--green);margin:0.25rem 0;">67%</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Over 2 years ($3.3M to $5.5M)</div>
+        </div>
+      </div>
+
+      <!-- Service lines -->
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:0.75rem;">Active Service Lines</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:0.75rem;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(139,92,246,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+          <div>
+            <div style="font-size:0.88rem;font-weight:600;">Traditional Yard Management</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">Managed spotter services at client facilities</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(6,182,212,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div>
+            <div style="font-size:0.88rem;font-weight:600;">Dedicated Contract & Short-Haul</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">Dedicated trucks at facilities, short-haul truckload, drivers home nightly</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(34,197,94,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+          <div>
+            <div style="font-size:0.88rem;font-weight:600;">Warehousing & Freight Handling</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">Cross-dock, restack, and unplanned freight handling services</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ CTA ═══ -->
+  <div class="cta-section">
+    <h2>This is the moment to <span class="gradient">start the momentum.</span></h2>
+    <p>Your investment doesn't just fund a company. It starts an industry change that affects every human life involved in a truckload supply chain.</p>
+    <a href="mailto:blake@getnodwell.com?subject=NoDwell%20Investment%20Interest" class="cta-btn">
+      Start the Conversation →
+    </a>
+    <div class="cta-note">SAFE notes available for review. Minimum investment $25K. Round closing in 30 days.</div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 NoDwell Inc. &nbsp;|&nbsp; <a href="https://getnodwell.com">getnodwell.com</a></p>
+    <p style="margin-top:0.5rem;">This page is for informational purposes only. This is not an offer to sell securities. Investment involves risk.</p>
+  </footer>
+</div>
+
+<script>
+  // ═══ ALLOCATION DATA ═══
+  const allocations = [
+    { name: "Platform & Technology", desc: "Scheduling, dispatch, mobile app, GPS integration, marketplace", pct: 50, color: "#8b5cf6" },
+    { name: "Leadership & Team", desc: "Sales, engineering, and operations leadership hires", pct: 22, color: "#06b6d4" },
+    { name: "Go-to-Market & Sales", desc: "BD, site acquisition, marketing, CRM, client onboarding", pct: 13, color: "#22c55e" },
+    { name: "Legal, Entity & Compliance", desc: "Parent co structure, SAFEs, contracts, insurance", pct: 8, color: "#f59e0b" },
+    { name: "Working Capital & Operations", desc: "Truck rentals, driver onboarding, office, tools, travel", pct: 7, color: "#a78bfa" }
+  ];
+
+  // ═══ RENDER DONUT ═══
+  function renderDonut(total) {
+    const svg = document.getElementById('donut-chart');
+    svg.querySelectorAll('.seg').forEach(el => el.remove());
+    const r = 80;
+    const circumference = 2 * Math.PI * r;
+    let offset = 0;
+
+    allocations.forEach(a => {
+      const segLength = (a.pct / 100) * circumference;
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", 100);
+      circle.setAttribute("cy", 100);
+      circle.setAttribute("r", r);
+      circle.setAttribute("fill", "none");
+      circle.setAttribute("stroke", a.color);
+      circle.setAttribute("stroke-width", 24);
+      circle.setAttribute("stroke-dasharray", `${segLength} ${circumference - segLength}`);
+      circle.setAttribute("stroke-dashoffset", -offset);
+      circle.setAttribute("class", "seg");
+      svg.appendChild(circle);
+      offset += segLength;
+    });
+
+    if (total >= 1000000) {
+      document.getElementById('donut-amount').textContent = '$' + (total / 1000000).toFixed(1) + 'M';
+    } else {
+      document.getElementById('donut-amount').textContent = '$' + (total / 1000).toFixed(0) + 'K';
+    }
+  }
+
+  // ═══ RENDER ALLOC ITEMS ═══
+  function renderAllocItems(total) {
+    const container = document.getElementById('alloc-items');
+    container.innerHTML = '';
+    allocations.forEach(a => {
+      const amt = Math.round(total * a.pct / 100);
+      const amtStr = amt >= 1000000
+        ? '$' + (amt / 1000000).toFixed(1) + 'M'
+        : '$' + (amt / 1000).toFixed(0) + 'K';
+      const div = document.createElement('div');
+      div.className = 'alloc-item';
+      div.innerHTML = `
+        <div class="alloc-dot" style="background:${a.color}"></div>
+        <div class="alloc-info">
+          <div class="alloc-name">${a.name}</div>
+          <div class="alloc-desc">${a.desc}</div>
+        </div>
+        <div>
+          <div class="alloc-pct" style="color:${a.color}">${a.pct}%</div>
+          <div class="alloc-amt">${amtStr}</div>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  // ═══ SLIDER ═══
+  const slider = document.getElementById('invest-slider');
+  const sliderAmount = document.getElementById('slider-amount');
+  const sliderResults = document.getElementById('slider-results');
+
+  function updateSlider(val) {
+    val = parseInt(val);
+    sliderAmount.textContent = '$' + val.toLocaleString();
+
+    // At $450K/yr per truck, figure out what the investment enables
+    const pctOfRaise = ((val / 1500000) * 100).toFixed(0);
+    const sites = Math.max(1, Math.round((val / 1500000) * 15));
+    const annualRev = sites * 450000;
+    const platformPct = Math.round(val * 0.50);
+    const teamHires = Math.max(1, Math.round(val / 200000));
+
+    sliderResults.innerHTML = `
+      <div class="slider-card">
+        <div class="sc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="sc-val" style="color:var(--green)">${sites}</div>
+        <div class="sc-label">Sites Your Capital Activates</div>
+      </div>
+      <div class="slider-card">
+        <div class="sc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="sc-val" style="color:var(--cyan)">$${(annualRev / 1000000).toFixed(1)}M</div>
+        <div class="sc-label">Annual Revenue Potential</div>
+      </div>
+      <div class="slider-card">
+        <div class="sc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+        <div class="sc-val" style="color:var(--accent)">$${(platformPct / 1000).toFixed(0)}K</div>
+        <div class="sc-label">Goes to Platform Build</div>
+      </div>
+      <div class="slider-card">
+        <div class="sc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="sc-val" style="color:var(--amber)">${teamHires}</div>
+        <div class="sc-label">Leadership Hires Funded</div>
+      </div>
+    `;
+
+    renderDonut(val);
+    renderAllocItems(val);
+  }
+
+  slider.addEventListener('input', e => updateSlider(e.target.value));
+
+  // ═══ FADE IN ═══
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ═══ INIT ═══
+  renderDonut(1500000);
+  renderAllocItems(1500000);
+  updateSlider(500000);
+</script>
+</body>
+</html>
